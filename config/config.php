@@ -19,3 +19,7 @@ function session() {
     }
 }
 
+function isAdmin() {
+    return session() && ($_SESSION['name'] ?? '') === 'admin';
+}
+

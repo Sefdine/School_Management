@@ -144,7 +144,7 @@ if (isset($action)){
             }
         }
     } elseif ($action === 'rateTreatment') {
-        if (session()) {
+        if (isAdmin()) {
             $module_slug = $_GET['module_slug'] ?? '';
             $id = (string)$_SESSION['user_id'] ?? '';
             if (isset($_POST)) {
@@ -154,7 +154,7 @@ if (isset($action)){
             die($user->displayForm());
         } 
     } elseif ($action === 'displayDashboard') {
-        if (session()) {
+        if (isAdmin()) {
             $year = $_SESSION['insert_year'] ?? date('Y');
             $study = $_SESSION['insert_study'] ?? '';
             $group = (int)($_SESSION['insert_group'] ?? 1);
@@ -176,7 +176,7 @@ if (isset($action)){
             die($user->displayForm());
         }
     } elseif ($action === 'insertStudent') {
-        if (session()) {
+        if (isAdmin()) {
             $admin = new ModelAdmin;
             $year = $_SESSION['insert_year'] ?? '';
             $study = $_SESSION['insert_study'] ?? '';
@@ -190,7 +190,7 @@ if (isset($action)){
             die($user->displayForm());
         }
     } elseif ($action === 'insertTeacher') {
-        if (session()) {
+        if (isAdmin()) {
             $year = $_SESSION['insert_year'] ?? '';
             $study = $_SESSION['insert_study'] ?? '';
             $modulesFirstYear = $_POST['modulesFirstYear'] ?? [];
@@ -203,7 +203,7 @@ if (isset($action)){
             die($user->displayForm());
         }
     } elseif ($action === 'insertAverages') {
-        if (session()) {
+        if (isAdmin()) {
             $data = $_POST ?? [];
             $admin->insertAverages($data);
         } else {
@@ -259,7 +259,7 @@ if (isset($action)){
             die($user->displayForm());
         }
     } elseif ($action === 'releve') {
-        if (session()) {
+        if (isAdmin()) {
             $admin = new ModelAdmin;
             $identifier = firstOfReleve($admin);
             $year = $_SESSION['insert_year'];
@@ -308,7 +308,7 @@ if (isset($action)){
             die($user->displayForm());
         }
     } elseif ($action === 'releveExam') {
-        if (session()) {
+        if (isAdmin()) {
             $admin = new ModelAdmin;
             $identifier = firstOfReleve($admin);
             $year = $_SESSION['insert_year'];
@@ -368,6 +368,9 @@ if (isset($action)){
             die($user->displayForm());
         }
     } elseif ($action === 'studentView') {
+        if (!isAdmin()) {
+            die($user->displayForm());
+        }
         $admin = new ModelAdmin;
         $select = $_POST['select'] ?? '';
         $value = $_POST['value'] ?? '';
@@ -404,7 +407,7 @@ if (isset($action)){
 
         echo json_encode($data);
     } elseif ($action === 'teacherView') {
-        if (session()) {
+        if (isAdmin()) {
             $select = $_POST['select'];
             $value = $_POST['value'];
             $admin = new ModelAdmin;
@@ -437,7 +440,7 @@ if (isset($action)){
             die($admin->displayForm());
         }
     } elseif ($action === 'homeAdmin') {
-        if (session()) {
+        if (isAdmin()) {
             $select = $_POST['select'];
             $value = $_POST['value'];
             $admin = new ModelAdmin;
