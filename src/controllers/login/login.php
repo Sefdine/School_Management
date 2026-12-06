@@ -14,11 +14,6 @@ trait Login
     }
 
     public function getConnect(string $identifier, string $password): void {
-        if ($identifier === 'admin') {
-            $_SESSION['name'] = 'admin';
-        } else {
-            $_SESSION['name'] = 'student';
-        }
         $num = 0;        
         $users = new User;
         foreach($users->getUsers() as $user) {
@@ -32,6 +27,7 @@ trait Login
                             $num++;
                             $_SESSION['user_id'] = $user->id;
                             $_SESSION['user'] = $user->token;
+                            $_SESSION['name'] = ($identifier === 'admin') ? 'admin' : 'student';
                             break;
                         } else {
                             break;
